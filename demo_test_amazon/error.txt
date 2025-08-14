@@ -1,0 +1,409 @@
+[Config file]: /var/folders/bt/70hgq_712z5342r2m60h7l840000gn/T/tmp7hujzlxd
+[Unhandled Error] Exception('Maximum number of retries (3) exceeded.')
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/llms/providers/openai_utils.py", line 43, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/cc/visualwebarena/llms/providers/openai_utils.py", line 257, in generate_from_openai_chat_completion
+    response = client.chat.completions.create(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_utils/_utils.py", line 299, in wrapper
+    return func(*args, **kwargs)
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/resources/chat/completions.py", line 598, in create
+    return self._post(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 1063, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 842, in request
+    return self._request(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 873, in _request
+    return self._retry_request(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 933, in _retry_request
+    return self._request(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 873, in _request
+    return self._retry_request(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 933, in _retry_request
+    return self._request(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 885, in _request
+    raise self._make_status_error_from_response(err.response) from None
+openai.InternalServerError: Error code: 503 - {'error': {'message': '当前分组 openai-1 下对于模型 gpt-4-vision-preview 无可用渠道  (request id: 20250812173716158133204nVB3Zs6S)', 'type': 'new_api_error'}}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/run_demo.py", line 337, in test
+    action = agent.next_action(
+  File "<@beartype(agent.agent.PromptAgent.next_action) at 0x17ccd5900>", line 135, in next_action
+  File "/Users/cc/visualwebarena/agent/agent.py", line 168, in next_action
+    response = call_llm(lm_config, prompt)
+  File "/Users/cc/visualwebarena/llms/utils.py", line 28, in call_llm
+    response = generate_from_openai_chat_completion(
+  File "/Users/cc/visualwebarena/llms/providers/openai_utils.py", line 52, in wrapper
+    raise Exception(
+Exception: Maximum number of retries (3) exceeded.
+[Config file]: /var/folders/bt/70hgq_712z5342r2m60h7l840000gn/T/tmp06wk3t0p
+[Unhandled Error] Exception('Maximum number of retries (3) exceeded.')
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/llms/providers/openai_utils.py", line 43, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/cc/visualwebarena/llms/providers/openai_utils.py", line 257, in generate_from_openai_chat_completion
+    response = client.chat.completions.create(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_utils/_utils.py", line 299, in wrapper
+    return func(*args, **kwargs)
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/resources/chat/completions.py", line 598, in create
+    return self._post(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 1063, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 842, in request
+    return self._request(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 873, in _request
+    return self._retry_request(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 933, in _retry_request
+    return self._request(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 873, in _request
+    return self._retry_request(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 933, in _retry_request
+    return self._request(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 885, in _request
+    raise self._make_status_error_from_response(err.response) from None
+openai.InternalServerError: Error code: 503 - {'error': {'message': '当前分组 openai-1 下对于模型 gpt-4-vision-preview 无可用渠道  (request id: 2025081217401752332001hcunegmb)', 'type': 'new_api_error'}}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/run_demo.py", line 337, in test
+    action = agent.next_action(
+  File "<@beartype(agent.agent.PromptAgent.next_action) at 0x1794d9900>", line 135, in next_action
+  File "/Users/cc/visualwebarena/agent/agent.py", line 168, in next_action
+    response = call_llm(lm_config, prompt)
+  File "/Users/cc/visualwebarena/llms/utils.py", line 28, in call_llm
+    response = generate_from_openai_chat_completion(
+  File "/Users/cc/visualwebarena/llms/providers/openai_utils.py", line 52, in wrapper
+    raise Exception(
+Exception: Maximum number of retries (3) exceeded.
+[Config file]: /var/folders/bt/70hgq_712z5342r2m60h7l840000gn/T/tmpw8ifk8oz
+[Unhandled Error] Exception('Maximum number of retries (3) exceeded.')
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/llms/providers/openai_utils.py", line 43, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/cc/visualwebarena/llms/providers/openai_utils.py", line 257, in generate_from_openai_chat_completion
+    response = client.chat.completions.create(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_utils/_utils.py", line 299, in wrapper
+    return func(*args, **kwargs)
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/resources/chat/completions.py", line 598, in create
+    return self._post(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 1063, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 842, in request
+    return self._request(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 873, in _request
+    return self._retry_request(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 933, in _retry_request
+    return self._request(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 873, in _request
+    return self._retry_request(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 933, in _retry_request
+    return self._request(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 885, in _request
+    raise self._make_status_error_from_response(err.response) from None
+openai.InternalServerError: Error code: 503 - {'error': {'message': '当前分组 openai-1 下对于模型 gpt-4-vision-preview 无可用渠道  (request id: 20250812180008701049766T3sbGkhm)', 'type': 'new_api_error'}}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/run_demo.py", line 339, in test
+    action = agent.next_action(
+  File "<@beartype(agent.agent.PromptAgent.next_action) at 0x17bef1900>", line 135, in next_action
+  File "/Users/cc/visualwebarena/agent/agent.py", line 168, in next_action
+    response = call_llm(lm_config, prompt)
+  File "/Users/cc/visualwebarena/llms/utils.py", line 28, in call_llm
+    response = generate_from_openai_chat_completion(
+  File "/Users/cc/visualwebarena/llms/providers/openai_utils.py", line 52, in wrapper
+    raise Exception(
+Exception: Maximum number of retries (3) exceeded.
+[Config file]: /var/folders/bt/70hgq_712z5342r2m60h7l840000gn/T/tmp08h654px
+[Unhandled Error] TypeError("MultimodalCoTPromptConstructor.construct() missing 1 required positional argument: 'images'")
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/run_demo.py", line 339, in test
+    action = agent.next_action(
+  File "<@beartype(agent.agent.PromptAgent.next_action) at 0x16e069d80>", line 135, in next_action
+  File "/Users/cc/visualwebarena/agent/agent.py", line 162, in next_action
+    prompt = self.prompt_constructor.construct(
+TypeError: MultimodalCoTPromptConstructor.construct() missing 1 required positional argument: 'images'
+[Config file]: /var/folders/bt/70hgq_712z5342r2m60h7l840000gn/T/tmp0kq0yezu
+[Unhandled Error] TypeError("MultimodalCoTPromptConstructor.construct() missing 1 required positional argument: 'images'")
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/run_demo.py", line 339, in test
+    action = agent.next_action(
+  File "<@beartype(agent.agent.PromptAgent.next_action) at 0x17d7ddd80>", line 135, in next_action
+  File "/Users/cc/visualwebarena/agent/agent.py", line 162, in next_action
+    prompt = self.prompt_constructor.construct(
+TypeError: MultimodalCoTPromptConstructor.construct() missing 1 required positional argument: 'images'
+[Config file]: /var/folders/bt/70hgq_712z5342r2m60h7l840000gn/T/tmpgk5nhd_i
+[Unhandled Error] TypeError("MultimodalCoTPromptConstructor.construct() missing 1 required positional argument: 'images'")
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/run_demo.py", line 340, in test
+    action = agent.next_action(
+  File "<@beartype(agent.agent.PromptAgent.next_action) at 0x17caddd80>", line 135, in next_action
+  File "/Users/cc/visualwebarena/agent/agent.py", line 162, in next_action
+    prompt = self.prompt_constructor.construct(
+TypeError: MultimodalCoTPromptConstructor.construct() missing 1 required positional argument: 'images'
+[Config file]: /var/folders/bt/70hgq_712z5342r2m60h7l840000gn/T/tmpyf5n0rnf
+[Unhandled Error] TypeError("MultimodalCoTPromptConstructor.construct() missing 1 required positional argument: 'images'")
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/run_demo.py", line 340, in test
+    action = agent.next_action(
+  File "<@beartype(agent.agent.PromptAgent.next_action) at 0x17d3d9d80>", line 135, in next_action
+  File "/Users/cc/visualwebarena/agent/agent.py", line 163, in next_action
+    prompt = self.prompt_constructor.construct(
+TypeError: MultimodalCoTPromptConstructor.construct() missing 1 required positional argument: 'images'
+[Config file]: /var/folders/bt/70hgq_712z5342r2m60h7l840000gn/T/tmp3i5ozqg4
+[Unhandled Error] Exception('Maximum number of retries (3) exceeded.')
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/llms/providers/openai_utils.py", line 43, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/cc/visualwebarena/llms/providers/openai_utils.py", line 257, in generate_from_openai_chat_completion
+    response = client.chat.completions.create(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_utils/_utils.py", line 299, in wrapper
+    return func(*args, **kwargs)
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/resources/chat/completions.py", line 598, in create
+    return self._post(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 1063, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 842, in request
+    return self._request(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 873, in _request
+    return self._retry_request(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 933, in _retry_request
+    return self._request(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 873, in _request
+    return self._retry_request(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 933, in _retry_request
+    return self._request(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/openai/_base_client.py", line 885, in _request
+    raise self._make_status_error_from_response(err.response) from None
+openai.InternalServerError: Error code: 503 - {'error': {'message': '所有令牌分组 校企高速专线,vip3 下对于模型 gpt-4.1-vision 均无可用渠道，请更换分组尝试 (request id: 202508122002428964056192OFsBUqa)', 'type': 'rix_api_error'}}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/run_demo.py", line 340, in test
+    action = agent.next_action(
+  File "<@beartype(agent.agent.PromptAgent.next_action) at 0x16aad9d80>", line 135, in next_action
+  File "/Users/cc/visualwebarena/agent/agent.py", line 169, in next_action
+    response = call_llm(lm_config, prompt)
+  File "/Users/cc/visualwebarena/llms/utils.py", line 28, in call_llm
+    response = generate_from_openai_chat_completion(
+  File "/Users/cc/visualwebarena/llms/providers/openai_utils.py", line 52, in wrapper
+    raise Exception(
+Exception: Maximum number of retries (3) exceeded.
+[Config file]: /var/folders/bt/70hgq_712z5342r2m60h7l840000gn/T/tmpu79wbun4
+[Unhandled Error] IndexError('no such group')
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/run_demo.py", line 339, in test
+    action = agent.next_action(
+  File "<@beartype(agent.agent.PromptAgent.next_action) at 0x16c2e5ab0>", line 135, in next_action
+  File "/Users/cc/visualwebarena/agent/agent.py", line 185, in next_action
+    action = create_id_based_action(parsed_response)
+  File "<@beartype(browser_env.actions.create_id_based_action) at 0x169b1d870>", line 32, in create_id_based_action
+  File "/Users/cc/visualwebarena/browser_env/actions.py", line 1821, in create_id_based_action
+    match.group(4),
+IndexError: no such group
+[Config file]: /var/folders/bt/70hgq_712z5342r2m60h7l840000gn/T/tmp0v_4qdvi
+[Unhandled Error] IndexError('no such group')
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/run_demo.py", line 339, in test
+    action = agent.next_action(
+  File "<@beartype(agent.agent.PromptAgent.next_action) at 0x174ff9cf0>", line 135, in next_action
+  File "/Users/cc/visualwebarena/agent/agent.py", line 185, in next_action
+    action = create_id_based_action(parsed_response)
+  File "<@beartype(browser_env.actions.create_id_based_action) at 0x16c391ab0>", line 32, in create_id_based_action
+  File "/Users/cc/visualwebarena/browser_env/actions.py", line 1821, in create_id_based_action
+    match.group(4),
+IndexError: no such group
+[Config file]: /var/folders/bt/70hgq_712z5342r2m60h7l840000gn/T/tmp_7zjt_4m
+[Unhandled Error] TimeoutError('Timeout 30000ms exceeded while waiting for event "load"\n=========================== logs ===========================\nwaiting for event "load"\n============================================================')
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/browser_env/processors.py", line 1194, in process
+    screenshot_bytes = page.screenshot()
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/sync_api/_generated.py", line 10042, in screenshot
+    self._sync(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_sync_base.py", line 109, in _sync
+    return task.result()
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_page.py", line 661, in screenshot
+    encoded_binary = await self._channel.send("screenshot", params)
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_connection.py", line 482, in wrap_api_call
+    return await cb()
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_connection.py", line 97, in inner_send
+    result = next(iter(done)).result()
+playwright._impl._api_types.TimeoutError: Timeout 30000ms exceeded.
+=========================== logs ===========================
+taking page screenshot
+============================================================
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/run_demo.py", line 321, in test
+    obs, info = env.reset(options={"config_file": config_file})
+  File "<@beartype(browser_env.envs.ScriptBrowserEnv.reset) at 0x16873b0a0>", line 51, in reset
+  File "/Users/cc/visualwebarena/browser_env/envs.py", line 257, in reset
+    observation = self._get_obs()
+  File "/Users/cc/visualwebarena/browser_env/envs.py", line 222, in _get_obs
+    obs = self.observation_handler.get_observation(self.page)
+  File "/Users/cc/visualwebarena/browser_env/processors.py", line 1337, in get_observation
+    image_obs, content_str = self.image_processor.process(page)
+  File "/Users/cc/visualwebarena/browser_env/processors.py", line 1207, in process
+    page.wait_for_event("load")
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/sync_api/_generated.py", line 9500, in wait_for_event
+    self._sync(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_sync_base.py", line 109, in _sync
+    return task.result()
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_page.py", line 508, in wait_for_event
+    async with self.expect_event(event, predicate, timeout) as event_info:
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_event_context_manager.py", line 33, in __aexit__
+    await self._future
+playwright._impl._api_types.TimeoutError: Timeout 30000ms exceeded while waiting for event "load"
+=========================== logs ===========================
+waiting for event "load"
+============================================================
+[Config file]: /var/folders/bt/70hgq_712z5342r2m60h7l840000gn/T/tmpwkqdc3m_
+[Unhandled Error] TimeoutError('Timeout 30000ms exceeded while waiting for event "load"\n=========================== logs ===========================\nwaiting for event "load"\n============================================================')
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/browser_env/processors.py", line 1194, in process
+    screenshot_bytes = page.screenshot()
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/sync_api/_generated.py", line 10042, in screenshot
+    self._sync(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_sync_base.py", line 109, in _sync
+    return task.result()
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_page.py", line 661, in screenshot
+    encoded_binary = await self._channel.send("screenshot", params)
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_connection.py", line 482, in wrap_api_call
+    return await cb()
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_connection.py", line 97, in inner_send
+    result = next(iter(done)).result()
+playwright._impl._api_types.TimeoutError: Timeout 30000ms exceeded.
+=========================== logs ===========================
+taking page screenshot
+============================================================
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/run_demo.py", line 369, in test
+    obs, _, terminated, _, info = env.step(action)
+  File "/Users/cc/visualwebarena/browser_env/envs.py", line 295, in step
+    observation = self._get_obs()
+  File "/Users/cc/visualwebarena/browser_env/envs.py", line 222, in _get_obs
+    obs = self.observation_handler.get_observation(self.page)
+  File "/Users/cc/visualwebarena/browser_env/processors.py", line 1337, in get_observation
+    image_obs, content_str = self.image_processor.process(page)
+  File "/Users/cc/visualwebarena/browser_env/processors.py", line 1207, in process
+    page.wait_for_event("load")
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/sync_api/_generated.py", line 9500, in wait_for_event
+    self._sync(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_sync_base.py", line 109, in _sync
+    return task.result()
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_page.py", line 508, in wait_for_event
+    async with self.expect_event(event, predicate, timeout) as event_info:
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_event_context_manager.py", line 33, in __aexit__
+    await self._future
+playwright._impl._api_types.TimeoutError: Timeout 30000ms exceeded while waiting for event "load"
+=========================== logs ===========================
+waiting for event "load"
+============================================================
+[Config file]: /var/folders/bt/70hgq_712z5342r2m60h7l840000gn/T/tmp3g6335s_
+[Unhandled Error] TimeoutError('Timeout 30000ms exceeded while waiting for event "load"\n=========================== logs ===========================\nwaiting for event "load"\n============================================================')
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/browser_env/processors.py", line 1194, in process
+    screenshot_bytes = page.screenshot()
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/sync_api/_generated.py", line 10042, in screenshot
+    self._sync(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_sync_base.py", line 109, in _sync
+    return task.result()
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_page.py", line 661, in screenshot
+    encoded_binary = await self._channel.send("screenshot", params)
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_connection.py", line 482, in wrap_api_call
+    return await cb()
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_connection.py", line 97, in inner_send
+    result = next(iter(done)).result()
+playwright._impl._api_types.TimeoutError: Timeout 30000ms exceeded.
+=========================== logs ===========================
+taking page screenshot
+============================================================
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/run_demo.py", line 368, in test
+    obs, _, terminated, _, info = env.step(action)
+  File "/Users/cc/visualwebarena/browser_env/envs.py", line 295, in step
+    observation = self._get_obs()
+  File "/Users/cc/visualwebarena/browser_env/envs.py", line 222, in _get_obs
+    obs = self.observation_handler.get_observation(self.page)
+  File "/Users/cc/visualwebarena/browser_env/processors.py", line 1337, in get_observation
+    image_obs, content_str = self.image_processor.process(page)
+  File "/Users/cc/visualwebarena/browser_env/processors.py", line 1207, in process
+    page.wait_for_event("load")
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/sync_api/_generated.py", line 9500, in wait_for_event
+    self._sync(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_sync_base.py", line 109, in _sync
+    return task.result()
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_page.py", line 508, in wait_for_event
+    async with self.expect_event(event, predicate, timeout) as event_info:
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_event_context_manager.py", line 33, in __aexit__
+    await self._future
+playwright._impl._api_types.TimeoutError: Timeout 30000ms exceeded while waiting for event "load"
+=========================== logs ===========================
+waiting for event "load"
+============================================================
+[Config file]: /var/folders/bt/70hgq_712z5342r2m60h7l840000gn/T/tmpi5t07vp6
+[Unhandled Error] TimeoutError('Timeout 30000ms exceeded while waiting for event "load"\n=========================== logs ===========================\nwaiting for event "load"\n============================================================')
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/browser_env/processors.py", line 1193, in process
+    screenshot_bytes = page.screenshot()
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/sync_api/_generated.py", line 10042, in screenshot
+    self._sync(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_sync_base.py", line 109, in _sync
+    return task.result()
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_page.py", line 661, in screenshot
+    encoded_binary = await self._channel.send("screenshot", params)
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_connection.py", line 482, in wrap_api_call
+    return await cb()
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_connection.py", line 97, in inner_send
+    result = next(iter(done)).result()
+playwright._impl._api_types.TimeoutError: Timeout 30000ms exceeded.
+=========================== logs ===========================
+taking page screenshot
+============================================================
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/cc/visualwebarena/run_demo.py", line 368, in test
+    obs, _, terminated, _, info = env.step(action)
+  File "/Users/cc/visualwebarena/browser_env/envs.py", line 295, in step
+    observation = self._get_obs()
+  File "/Users/cc/visualwebarena/browser_env/envs.py", line 222, in _get_obs
+    obs = self.observation_handler.get_observation(self.page)
+  File "/Users/cc/visualwebarena/browser_env/processors.py", line 1336, in get_observation
+    image_obs, content_str = self.image_processor.process(page)
+  File "/Users/cc/visualwebarena/browser_env/processors.py", line 1206, in process
+    page.wait_for_event("load")
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/sync_api/_generated.py", line 9500, in wait_for_event
+    self._sync(
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_sync_base.py", line 109, in _sync
+    return task.result()
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_page.py", line 508, in wait_for_event
+    async with self.expect_event(event, predicate, timeout) as event_info:
+  File "/opt/miniconda3/envs/visualwebarena/lib/python3.10/site-packages/playwright/_impl/_event_context_manager.py", line 33, in __aexit__
+    await self._future
+playwright._impl._api_types.TimeoutError: Timeout 30000ms exceeded while waiting for event "load"
+=========================== logs ===========================
+waiting for event "load"
+============================================================

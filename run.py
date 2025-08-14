@@ -12,11 +12,9 @@ import subprocess
 import tempfile
 import time
 from pathlib import Path
-from typing import List
 
 import openai
 import requests
-import torch
 from PIL import Image
 
 from agent import (
@@ -267,6 +265,7 @@ def test(
         "accessibility_tree_with_captioner",
         "image_som",
     ]:
+        import torch
         device = torch.device("cuda") if torch.cuda.is_available() else "cpu"
         dtype = torch.float16 if torch.cuda.is_available() else torch.float32
         caption_image_fn = image_utils.get_captioning_fn(

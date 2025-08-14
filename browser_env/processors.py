@@ -1,17 +1,14 @@
 import json
-import pkgutil
 import re
 from collections import defaultdict
-from dataclasses import dataclass
-from io import BytesIO, StringIO
 from typing import Any, Optional, TypedDict, Union
+from io import BytesIO, StringIO
 from urllib.parse import urljoin, urlparse
 
 import matplotlib.pyplot as plt
 import numpy as np
 import numpy.typing as npt
 import pandas as pd
-import playwright
 import requests
 from gymnasium import spaces
 from PIL import Image, ImageDraw, ImageFont
@@ -21,9 +18,7 @@ from browser_env.constants import (
     ASCII_CHARSET,
     FREQ_UNICODE_CHARSET,
     IGNORED_ACTREE_PROPERTIES,
-    INJECTED_ATTR_NAME,
     UTTERANCE_MAX_LENGTH,
-    BID_ATTR,
     DATA_REGEXP,
     IN_VIEWPORT_RATIO_THRESHOLD,
 )
@@ -215,7 +210,7 @@ class TextObervationProcessor(ObservationProcessor):
         )
 
         # Compute the overlap area
-        ratio = overlap_width * overlap_height / width * height
+        ratio = overlap_width * overlap_height / (width * height) # [cmh]: fix a small bug
         return ratio
 
     def fetch_page_html(
@@ -510,10 +505,34 @@ class TextObervationProcessor(ObservationProcessor):
         return accessibility_tree
 
     @staticmethod
+    def get_popup_value(client, backend_node_id):
+        """[cmh]: get the attributes of a popup node"""
+        remote_object = client.send(
+            "DOM.resolveNode", {"backendNodeId": int(backend_node_id)}
+        )
+        remote_object_id = remote_object["object"]["objectId"]
+        response = client.send(
+            "Runtime.callFunctionOn",
+            {
+                "objectId": remote_object_id,
+                "functionDeclaration": """
+                    function() {
+                        return {
+                            title: this.title,
+                            value: this.value,
+                            options: Array.from(this.options).map(option => option.textContent.trim())
+                        };
+                    }""",
+                "returnByValue": True,
+            },
+        )
+        return response['result']['value']
+    
     def parse_accessibility_tree(
-        accessibility_tree: AccessibilityTree,
+        self, page: Page, accessibility_tree: AccessibilityTree,
     ) -> tuple[str, dict[str, Any]]:
         """Parse the accessibility tree into a string text"""
+        client = page.context.new_cdp_session(page)
         node_id_to_idx = {}
         for idx, node in enumerate(accessibility_tree):
             node_id_to_idx[node["nodeId"]] = idx
@@ -537,11 +556,23 @@ class TextObervationProcessor(ObservationProcessor):
                         properties.append(
                             f'{property["name"]}: {property["value"]["value"]}'
                         )
+                        # [cmh]: show the value and options of a hasPopup node
+                        if property["name"] == "hasPopup":
+                            result = self.get_popup_value(client, str(node["backendDOMNodeId"]))
+                            if result['value']:
+                                properties.append(f"(current value: \"{result['value']}\")")
+                            if "focused: True" in properties:
+                                options = ' | '.join(result['options'])
+                                properties.append(f"(options in the expanded menu: {options})")
                     except KeyError:
                         pass
 
                 if properties:
                     node_str += " " + " ".join(properties)
+                    # [cmh]: clean the output string
+                    node_str = node_str.replace(" required: False", "")
+                    if "options in the expanded menu" in node_str:
+                        node_str = node_str.replace(" expanded: False", "")
 
                 # check valid
                 if not node_str.strip():
@@ -594,6 +625,7 @@ class TextObervationProcessor(ObservationProcessor):
             return tree_str
 
         tree_str = dfs(0, accessibility_tree[0]["nodeId"], 0)
+        client.detach()
         return tree_str, obs_nodes_info
 
     @staticmethod
@@ -712,7 +744,7 @@ class TextObervationProcessor(ObservationProcessor):
                     browser_info,
                     current_viewport_only=self.current_viewport_only
                 )
-                content, obs_nodes_info = self.parse_accessibility_tree(frame_ax_trees)
+                content, obs_nodes_info = self.parse_accessibility_tree(page, frame_ax_trees)
                 content = self.clean_accesibility_tree(content)
                 self.obs_nodes_info = obs_nodes_info
                 self.meta_data["obs_nodes_info"] = obs_nodes_info
@@ -739,7 +771,7 @@ class TextObervationProcessor(ObservationProcessor):
         try:
             browser_info = self.fetch_browser_info(page)
         except Exception:
-            page.wait_for_load_state("load", timeout=500)
+            page.wait_for_load_state("load", timeout=10000) # [cmh]: increase timeout
             browser_info = self.fetch_browser_info(page)
 
         if self.observation_type == "html":
@@ -758,7 +790,7 @@ class TextObervationProcessor(ObservationProcessor):
                 browser_info,
                 self.current_viewport_only,
             )
-            content, obs_nodes_info = self.parse_accessibility_tree(accessibility_tree)
+            content, obs_nodes_info = self.parse_accessibility_tree(page, accessibility_tree)
             content = self.clean_accesibility_tree(content)
             self.obs_nodes_info = obs_nodes_info
             self.meta_data["obs_nodes_info"] = obs_nodes_info
@@ -778,17 +810,50 @@ class TextObervationProcessor(ObservationProcessor):
         else:
             raise ValueError(f"Invalid observation type: {self.observation_type}")
 
-        self.browser_config = browser_info["config"]
-        content = f"{tab_title_str}\n\n{content}"
+        # [cmh]: Get scroll information using JavaScript
+        result = page.evaluate("""() => {
+            const scrollTop = window.scrollY;
+            const innerHeight = window.innerHeight;
+            const totalHeight = document.documentElement ? document.documentElement.scrollHeight : 0;
 
+            if (totalHeight === 0) {
+                return {
+                    atTop: true,
+                    atBottom: true,
+                    abovePercent: 0,
+                    belowPercent: 0,
+                };
+            }
+
+            return {
+                atTop: scrollTop === 0,
+                atBottom: scrollTop + innerHeight >= totalHeight,
+                abovePercent: scrollTop / totalHeight,
+                belowPercent: (totalHeight - (scrollTop + innerHeight)) / totalHeight,
+            };
+        }""")
+
+        if result['atTop'] and result['atBottom']:
+            scoll_info = "All content is visible."
+        else:
+            scoll_info = []
+            if not result['atTop']:
+                scoll_info.append(f"The area above the visible region contains {result['abovePercent']:.0%} of the total content.")
+            if not result['atBottom']:
+                scoll_info.append(f"The area below the visible region still contains {result['belowPercent']:.0%} of the total content.")
+            scoll_info = " ".join(scoll_info)
+
+        self.browser_config = browser_info["config"]
+        content = f"{tab_title_str}\n\n{content}\nScroll Bar: {scoll_info}"
         return content
 
     def get_element_center(self, element_id: str) -> tuple[float, float]:
         node_info = self.obs_nodes_info[element_id]
         node_bound = node_info["union_bound"]
         x, y, width, height = node_bound
-        center_x = x + width / 2
-        center_y = y + height / 2
+        # [cmh]: fix clicking the exact center of a product link may fail in shopping
+        center_x = x + width * 0.45
+        center_y = y + height * 0.45
         return (
             center_x / self.viewport_size["width"],
             center_y / self.viewport_size["height"],

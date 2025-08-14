@@ -13,7 +13,6 @@ from pathlib import Path
 
 import openai
 import requests
-import torch
 from beartype import beartype
 from PIL import Image
 
@@ -319,6 +318,8 @@ def test(
         agent.reset(config_file)
         trajectory: Trajectory = []
         obs, info = env.reset(options={"config_file": config_file})
+        actree_obs = obs["text"]
+        print(actree_obs)
         state_info: StateInfo = {"observation": obs, "info": info}
         trajectory.append(state_info)
 

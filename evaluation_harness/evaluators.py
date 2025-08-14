@@ -270,10 +270,10 @@ class StringEvaluator(Evaluator):
                             )
                     else:
                         assert isinstance(value, list)
-                        for reference in value:
-                            score *= self.fuzzy_match(
-                                ref=reference, pred=pred, intent=intent
-                            )
+                        # [cmh]: fix the bug when fuzzy_match a list
+                        score *= self.fuzzy_match(
+                            ref=" ".join(value), pred=pred, intent=intent
+                        )
         return score
 
 
@@ -632,7 +632,7 @@ def evaluator_router(
         configs = json.load(f)
 
     eval_types = configs["eval"]["eval_types"]
-    evaluators: list[Evaluator | EvaluatorPartial] = []
+    evaluators: list[Evaluator] = []
     for eval_type in eval_types:
         match eval_type:
             case "string_match":

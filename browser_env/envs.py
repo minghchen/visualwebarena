@@ -1,7 +1,6 @@
 import json
 import os
 import re
-import subprocess
 import time
 from collections import defaultdict
 from dataclasses import dataclass
@@ -30,7 +29,7 @@ if DATASET == "visualwebarena":
         CLASSIFIEDS_RESET_TOKEN,
     )
 
-from .actions import Action, execute_action, get_action_space
+from .actions import Action, execute_action, get_action_space, create_none_action
 from .processors import ObservationHandler, ObservationMetadata
 from .utils import (
     AccessibilityTree,
@@ -108,15 +107,15 @@ class ScriptBrowserEnv(Env[dict[str, Observation], Action]):
         match observation_type:
             case "html" | "accessibility_tree" | "accessibility_tree_with_captioner":
                 self.text_observation_type = observation_type
-                self.image_observation_type = ""
+                self.image_observation_type = "image"
                 self.main_observation_type = "text"
-            case "image":
-                self.image_observation_type = observation_type
-                self.text_observation_type = ""  # type: ignore[assignment]
-                self.main_observation_type = "image"
             case "image_som":
-                self.image_observation_type = observation_type
-                self.text_observation_type = observation_type  # type: ignore[assignment]
+                self.text_observation_type = "accessibility_tree_with_captioner"
+                self.image_observation_type = "image_som"
+                self.main_observation_type = "image"
+            case "image":
+                self.text_observation_type = ""
+                self.image_observation_type = "image"
                 self.main_observation_type = "image"
             case _:
                 raise ValueError(
@@ -187,10 +186,10 @@ class ScriptBrowserEnv(Env[dict[str, Observation], Action]):
             storage_state=storage_state,
             geolocation=geolocation,
             device_scale_factor=1,
+            locale="en_US" # [cmh]
         )
         if self.save_trace_enabled:
             self.context.tracing.start(screenshots=True, snapshots=True)
-
         if start_url:
             start_urls = start_url.split(" |AND| ")
             for url in start_urls:
@@ -275,7 +274,7 @@ class ScriptBrowserEnv(Env[dict[str, Observation], Action]):
     ) -> tuple[dict[str, Observation], float, bool, bool, dict[str, Any]]:
         if not self.reset_finished:
             raise RuntimeError("Call reset first before calling step.")
-
+        init_pages = len(self.context.pages)
         success = False
         fail_error = ""
         try:
@@ -304,5 +303,14 @@ class ScriptBrowserEnv(Env[dict[str, Observation], Action]):
             False,  # terminated
             False,  # truncated
             info,
+        )
+
+        # [cmh]: ensure that the execution of the action is completed
+        self.page = execute_action(
+            create_none_action(),
+            self.page,
+            self.context,
+            self.observation_handler.action_processor,
+            self.sleep_after_execution,
         )
         return msg
